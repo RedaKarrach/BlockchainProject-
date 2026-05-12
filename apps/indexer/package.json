@@ -1,0 +1,20 @@
+{
+  "name": "@chainsop/indexer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@chainsop/types": "*",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.12.1",
+    "mongodb": "^6.7.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "tsx": "^4.10.4"
+  }
+}

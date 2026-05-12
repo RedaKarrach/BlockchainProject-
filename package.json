@@ -1,0 +1,19 @@
+{
+  "name": "chainsop-nexus",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace apps/web\" \"npm run dev --workspace apps/api\" \"npm run dev --workspace apps/indexer\"",
+    "dev:hardhat": "npm run dev --workspace packages/contracts",
+    "build": "npm run build --workspace apps/web && npm run build --workspace apps/api && npm run build --workspace apps/indexer",
+    "lint": "npm run lint --workspace apps/web && npm run lint --workspace apps/api",
+    "format": "prettier -w ."
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.2.5"
+  }
+}

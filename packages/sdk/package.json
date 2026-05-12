@@ -1,0 +1,11 @@
+{
+  "name": "@chainsop/sdk",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@chainsop/types": "*",
+    "ethers": "^6.12.1"
+  }
+}

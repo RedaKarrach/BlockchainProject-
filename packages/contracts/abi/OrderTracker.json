@@ -1,0 +1,20 @@
+{
+  "contractName": "OrderTracker",
+  "abi": [
+    { "type": "event", "name": "OrderEventRecorded", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "state", "type": "uint8", "indexed": false },
+      { "name": "actor", "type": "address", "indexed": true },
+      { "name": "timestamp", "type": "uint64", "indexed": false }
+    ]},
+    { "type": "function", "name": "getTimeline", "stateMutability": "view", "inputs": [
+      { "name": "orderId", "type": "bytes32" }
+    ], "outputs": [
+      { "name": "", "type": "tuple[]", "components": [
+        { "name": "state", "type": "uint8" },
+        { "name": "timestamp", "type": "uint64" },
+        { "name": "actor", "type": "address" }
+      ] }
+    ] }
+  ]
+}

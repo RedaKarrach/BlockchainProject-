@@ -1,0 +1,80 @@
+{
+  "contractName": "ChainShopEscrow",
+  "abi": [
+    { "type": "event", "name": "EscrowCreated", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "buyer", "type": "address", "indexed": true },
+      { "name": "seller", "type": "address", "indexed": true },
+      { "name": "amount", "type": "uint256", "indexed": false },
+      { "name": "orderHash", "type": "bytes32", "indexed": false }
+    ]},
+    { "type": "event", "name": "PaymentDeposited", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "buyer", "type": "address", "indexed": true },
+      { "name": "amount", "type": "uint256", "indexed": false }
+    ]},
+    { "type": "event", "name": "ShipmentMarked", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "seller", "type": "address", "indexed": true }
+    ]},
+    { "type": "event", "name": "DeliveryConfirmed", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "buyer", "type": "address", "indexed": true }
+    ]},
+    { "type": "event", "name": "DisputeOpened", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "buyer", "type": "address", "indexed": true },
+      { "name": "reason", "type": "string", "indexed": false }
+    ]},
+    { "type": "event", "name": "DisputeResolved", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "releaseToSeller", "type": "bool", "indexed": false },
+      { "name": "resolver", "type": "address", "indexed": true }
+    ]},
+    { "type": "event", "name": "AutoReleased", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "seller", "type": "address", "indexed": true }
+    ]},
+    { "type": "event", "name": "Refunded", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "buyer", "type": "address", "indexed": true },
+      { "name": "resolver", "type": "address", "indexed": true }
+    ]},
+    { "type": "event", "name": "FundsReleased", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "seller", "type": "address", "indexed": true },
+      { "name": "amount", "type": "uint256", "indexed": false },
+      { "name": "trigger", "type": "address", "indexed": true }
+    ]},
+    { "type": "function", "name": "createEscrow", "stateMutability": "nonpayable", "inputs": [
+      { "name": "orderId", "type": "bytes32" },
+      { "name": "seller", "type": "address" },
+      { "name": "amount", "type": "uint128" },
+      { "name": "orderHash", "type": "bytes32" },
+      { "name": "releaseTimeout", "type": "uint64" }
+    ], "outputs": [] },
+    { "type": "function", "name": "depositPayment", "stateMutability": "payable", "inputs": [
+      { "name": "orderId", "type": "bytes32" }
+    ], "outputs": [] },
+    { "type": "function", "name": "markShipped", "stateMutability": "nonpayable", "inputs": [
+      { "name": "orderId", "type": "bytes32" }
+    ], "outputs": [] },
+    { "type": "function", "name": "confirmDelivery", "stateMutability": "nonpayable", "inputs": [
+      { "name": "orderId", "type": "bytes32" }
+    ], "outputs": [] },
+    { "type": "function", "name": "openDispute", "stateMutability": "nonpayable", "inputs": [
+      { "name": "orderId", "type": "bytes32" },
+      { "name": "reason", "type": "string" }
+    ], "outputs": [] },
+    { "type": "function", "name": "resolveDispute", "stateMutability": "nonpayable", "inputs": [
+      { "name": "orderId", "type": "bytes32" },
+      { "name": "releaseToSeller", "type": "bool" }
+    ], "outputs": [] },
+    { "type": "function", "name": "autoReleaseAfterTimeout", "stateMutability": "nonpayable", "inputs": [
+      { "name": "orderId", "type": "bytes32" }
+    ], "outputs": [] },
+    { "type": "function", "name": "refundBuyer", "stateMutability": "nonpayable", "inputs": [
+      { "name": "orderId", "type": "bytes32" }
+    ], "outputs": [] }
+  ]
+}

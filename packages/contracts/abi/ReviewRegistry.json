@@ -1,0 +1,34 @@
+{
+  "contractName": "ReviewRegistry",
+  "abi": [
+    { "type": "event", "name": "BuyerVerified", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "buyer", "type": "address", "indexed": true },
+      { "name": "productId", "type": "bytes32", "indexed": true }
+    ]},
+    { "type": "event", "name": "ReviewSubmitted", "inputs": [
+      { "name": "orderId", "type": "bytes32", "indexed": true },
+      { "name": "buyer", "type": "address", "indexed": true },
+      { "name": "productId", "type": "bytes32", "indexed": true },
+      { "name": "rating", "type": "uint8", "indexed": false },
+      { "name": "contentHash", "type": "bytes32", "indexed": false }
+    ]},
+    { "type": "function", "name": "verifyBuyer", "stateMutability": "nonpayable", "inputs": [
+      { "name": "orderId", "type": "bytes32" },
+      { "name": "buyer", "type": "address" },
+      { "name": "productId", "type": "bytes32" }
+    ], "outputs": [] },
+    { "type": "function", "name": "submitReview", "stateMutability": "nonpayable", "inputs": [
+      { "name": "orderId", "type": "bytes32" },
+      { "name": "productId", "type": "bytes32" },
+      { "name": "rating", "type": "uint8" },
+      { "name": "contentHash", "type": "bytes32" }
+    ], "outputs": [] },
+    { "type": "function", "name": "getProductRating", "stateMutability": "view", "inputs": [
+      { "name": "productId", "type": "bytes32" }
+    ], "outputs": [
+      { "name": "totalRatings", "type": "uint256" },
+      { "name": "count", "type": "uint256" }
+    ] }
+  ]
+}
