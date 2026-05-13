@@ -10,18 +10,18 @@ import { MetricStrip } from "@/components/analytics/metric-strip";
 
 const highlights = [
   {
-    title: "Escrow-native payments",
-    desc: "Funds are locked on-chain until delivery is verified.",
+    title: "Safe payments",
+    desc: "Your money is protected until delivery is confirmed.",
     icon: ShieldCheck
   },
   {
-    title: "Immutable order graph",
-    desc: "Every fulfillment event is signed and preserved.",
+    title: "Verified sellers",
+    desc: "All sellers are verified and have real ratings.",
     icon: Sparkles
   },
   {
-    title: "Verified reputation",
-    desc: "Reviews map to on-chain purchases for real trust.",
+    title: "Fast shipping",
+    desc: "Track your order with real-time updates.",
     icon: ShieldCheck
   }
 ];
@@ -38,45 +38,44 @@ export default function HomePage() {
         >
           <div className="relative">
             <div className="pointer-events-none absolute -left-12 top-6 h-40 w-40 rounded-full bg-glow/20 blur-3xl" />
-            <Badge tone="glow">Trustless commerce stack</Badge>
+            <Badge tone="glow">Safe Shopping Platform</Badge>
             <h1 className="mt-6 text-5xl font-semibold leading-[1.02] text-ink">
-              Premium commerce, anchored in escrow and cryptographic proof.
+              Shop with confidence. Buyer protection on every purchase.
             </h1>
             <p className="mt-6 text-lg text-ink/70">
-              ChainShop Nexus unifies verified supply chains, on-chain order integrity, and buyer-first settlement
-              into a storefront that feels like a funded Web3 startup.
+              Browse verified products from trusted sellers. Your payment is protected until you're happy with your order. No hidden fees, no surprises.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Button asChild className="group">
                 <Link href="/marketplace">
-                  Explore Marketplace
+                  Shop Now
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               </Button>
               <Button variant="secondary" asChild>
-                <Link href="/explorer">View Chain Explorer</Link>
+                <Link href="/explorer">View Transactions</Link>
               </Button>
             </div>
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               <GlassPanel>
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-ink/50">Escrow coverage</p>
-                    <p className="mt-3 text-2xl font-semibold text-ink">$12.8M locked</p>
+                    <p className="text-xs uppercase tracking-[0.2em] text-ink/50">Protected</p>
+                    <p className="mt-3 text-2xl font-semibold text-ink">$12.8M in escrow</p>
                   </div>
                   <ShieldCheck className="h-6 w-6 text-ink" />
                 </div>
-                <p className="mt-3 text-sm text-ink/60">Across 4,102 active orders</p>
+                <p className="mt-3 text-sm text-ink/60">Buyer protection active</p>
               </GlassPanel>
               <GlassPanel>
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-ink/50">Integrity score</p>
+                    <p className="text-xs uppercase tracking-[0.2em] text-ink/50">Trust Rate</p>
                     <p className="mt-3 text-2xl font-semibold text-ink">99.2%</p>
                   </div>
                   <Sparkles className="h-6 w-6 text-ink" />
                 </div>
-                <p className="mt-3 text-sm text-ink/60">Verified by 18,204,991 blocks</p>
+                <p className="mt-3 text-sm text-ink/60">Successful transactions</p>
               </GlassPanel>
             </div>
           </div>
@@ -88,13 +87,13 @@ export default function HomePage() {
             className="rounded-3xl border border-white/60 bg-white/60 p-8 shadow-glass backdrop-blur"
           >
             <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-ink/50">
-              <span>Integrity console</span>
-              <span>Block 18,204,991</span>
+              <span>Why ChainShop</span>
+              <span>Safe & Secure</span>
             </div>
             <div className="mt-6 space-y-4">
               {highlights.map((item) => (
                 <div key={item.title} className="flex gap-4 rounded-2xl border border-ink/10 bg-white/80 p-4">
-                  <item.icon className="h-5 w-5 text-ink" />
+                  <item.icon className="h-5 w-5 text-ink flex-shrink-0" />
                   <div>
                     <p className="text-sm font-semibold text-ink">{item.title}</p>
                     <p className="text-sm text-ink/60">{item.desc}</p>

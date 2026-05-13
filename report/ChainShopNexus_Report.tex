@@ -1,0 +1,245 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={ChainShop Nexus Academic Report},
+  pdfauthor={Mohamed Reda Karrach and Wassim Nakkach}
+}
+
+\setstretch{1.15}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{ChainShop Nexus}
+\fancyhead[R]{EMSI Casablanca}
+\fancyfoot[C]{\thepage}
+
+\titleformat{\chapter}{\normalfont\huge\bfseries}{\thechapter.}{12pt}{}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+
+\newcommand{\screenshot}[1]{\par\vspace{0.5em}\noindent\fcolorbox{black!15}{black!3}{\parbox{0.95\textwidth}{\textbf{Suggested screenshot:} #1}}\par\vspace{0.5em}}
+
+\begin{document}
+
+% Title page
+\begin{titlepage}
+  \centering
+  {\Large EMSI Casablanca\par}
+  \vspace{1cm}
+  {\large 4CIRG1\par}
+  \vspace{2.5cm}
+  {\Huge\bfseries ChainShop Nexus\par}
+  \vspace{0.5cm}
+  {\Large Academic Report on a Blockchain-Based Trustless Commerce Platform\par}
+  \vspace{2cm}
+  {\large Prepared by\par}
+  \vspace{0.3cm}
+  {\Large Mohamed Reda Karrach\par}
+  {\Large Wassim Nakkach\par}
+  \vfill
+  {\large Academic Year: 2025--2026\par}
+  \vspace{0.4cm}
+  {\large Supervisor: [Insert supervisor name]\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\chapter*{Acknowledgements}
+We would like to express our sincere gratitude to our supervisor, professors, and classmates at EMSI Casablanca for their guidance and support throughout this project. We also acknowledge the learning opportunity provided by developing ChainShop Nexus, which allowed us to combine blockchain engineering, web application development, and system architecture into one cohesive platform.
+
+\screenshot{None required on this page. If your instructor prefers, insert a small photo of the team or the project cover.}
+
+\chapter*{Abstract}
+ChainShop Nexus is a blockchain-based commerce platform designed to increase trust, traceability, and accountability in online purchasing. The system combines a Next.js frontend, an Express API, a MongoDB-backed event indexer, and Solidity smart contracts deployed through Hardhat. The platform introduces escrow-based payments, immutable order tracking, and verified reviews so that buyers and sellers can interact with stronger guarantees than a traditional centralized marketplace. The user interface provides separate buyer, seller, and admin dashboards to simplify order monitoring and operational oversight. The architecture separates on-chain responsibilities from off-chain services to preserve transparency while keeping the user experience responsive. This project demonstrates how blockchain can be applied to practical e-commerce problems such as payment risk, delivery disputes, and review integrity. The result is a complete prototype that behaves like a real application and can be extended toward production deployment.
+
+\chapter*{Keywords}
+Blockchain, escrow, e-commerce, smart contracts, Web3, event indexer, MongoDB, trust, order tracking.
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+Online commerce has become a core part of daily life, but it still suffers from trust issues between buyers, sellers, and platform operators. Buyers often pay before receiving goods, while sellers are exposed to chargebacks and fake disputes. In addition, reviews can be manipulated and order histories may be difficult to verify after a transaction is completed. These problems create uncertainty, especially for higher-value products where accountability matters.
+
+Blockchain technology offers a practical response to these issues because it provides immutable records, programmable payment logic, and transparent event history. Instead of relying only on a centralized server, a smart contract can act as a neutral execution layer that holds funds, records status changes, and enforces rules automatically. ChainShop Nexus was designed around this idea to provide a trust-oriented shopping experience that still feels like a modern application.
+
+\screenshot{Insert a full-screen screenshot of the homepage showing the main value proposition, the call-to-action buttons, and the simplified user-friendly layout. Caption: \emph{ChainShop Nexus homepage.}}
+
+\chapter{Problem Statement}
+The main problem addressed by this project is the lack of trust and verifiability in standard online marketplaces. Traditional systems often depend on a platform database and manual support workflows, which can lead to hidden state changes, disputed delivery claims, and uncertainty about when funds should be released. Reviews may also be disconnected from actual purchases, making reputation systems easier to manipulate.
+
+A trustless commerce model should solve four issues: secure payment handling, reliable order traceability, verifiable reviews, and clear administrative oversight. ChainShop Nexus addresses these issues by moving settlement and order state changes to smart contracts while keeping business data and operational analytics available through off-chain services.
+
+\screenshot{Insert a screenshot of the product page with the payment button and the transaction modal. Caption: \emph{Escrow-based payment flow and transaction feedback.}}
+
+\chapter{Objectives}
+The project pursued the following objectives:
+\begin{itemize}[leftmargin=1.5em]
+  \item Implement escrow-based payments so that funds remain locked until delivery is confirmed.
+  \item Record the order lifecycle on-chain to create an immutable timeline of events.
+  \item Support verified reviews linked to real purchases.
+  \item Provide dedicated dashboards for buyers, sellers, and administrators.
+  \item Build a clean and friendly interface that is easier to use than a complex blockchain prototype.
+  \item Separate blockchain logic, API logic, and UI logic for maintainability.
+\end{itemize}
+
+\screenshot{Insert a screenshot of the buyer dashboard showing orders and escrow status. Caption: \emph{Buyer dashboard and escrow visibility.}}
+
+\chapter{Project Overview}
+ChainShop Nexus is a trustless e-commerce platform built as a monorepo. The web application is developed with Next.js and handles browsing, wallet interaction, order actions, and dashboard views. The API is implemented with Express and exposes order, audit, escrow, and review endpoints. The indexer listens to blockchain events and stores normalized event data in MongoDB so the dashboards can show practical and readable status information.
+
+The platform has three main user roles. Buyers browse products, initiate escrow payments, and monitor delivery status. Sellers track shipments and settlement timing. Administrators review audit data, dispute activity, and overall system health. This role separation makes the application easier to understand and closer to a real operating environment.
+
+\screenshot{Insert a screenshot of the marketplace page showing the product cards with photos. Caption: \emph{Marketplace with product catalog and images.}}
+
+\chapter{Functional Requirements}
+\section{Buyer Functions}
+Buyers can browse products, open product detail pages, connect their wallet, initiate payment through escrow, and monitor their order history. They can also view transaction status and follow delivery updates.
+
+\section{Seller Functions}
+Sellers can observe shipment status, view escrow release progress, and track fulfillment-related order events. In a real deployment, sellers would also manage catalog entries and logistics updates.
+
+\section{Admin Functions}
+Administrators can monitor order volume, dispute queues, audit signals, and the overall state of the platform. The admin dashboard consolidates this information in a simple operations view.
+
+\section{Blockchain Functions}
+The blockchain layer provides escrow creation, payment deposit, shipment marking, delivery confirmation, dispute opening, dispute resolution, auto release, and buyer refund behavior.
+
+\section{API and Indexer Functions}
+The API exposes business-oriented endpoints for recent orders and audit events. The indexer listens to smart contract events and writes them into MongoDB so the application can display readable operational data.
+
+\chapter{Non-Functional Requirements}
+\section{Security}
+The system must protect funds using escrow, restrict sensitive contract actions through roles, and limit API abuse using middleware controls.
+
+\section{Reliability}
+Event data should persist even if the UI refreshes or the backend restarts. The indexer provides that persistence layer by storing blockchain events in MongoDB.
+
+\section{Usability}
+The interface was redesigned to be simpler, with product cards, clear labels, and fewer technical terms on the public pages.
+
+\section{Maintainability}
+The monorepo uses shared configuration and structured packages so that contracts, API, and UI code remain easier to maintain.
+
+\chapter{System Architecture}
+The architecture separates the system into five layers: frontend, API, blockchain, indexer, and database. The frontend handles user interaction and wallet integration. The API serves structured data to dashboards and supports authentication and audit endpoints. The blockchain layer stores the source of truth for escrow and review logic. The indexer watches contract events and mirrors them into MongoDB. This approach gives the platform both transparency and performance.
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.9\textwidth}{\centering Insert the system architecture diagram here.}}\caption{High-level system architecture of ChainShop Nexus.}
+\end{figure}
+
+\screenshot{Insert the architecture diagram showing Web, API, Indexer, MongoDB, Wallet, and Smart Contracts. Caption: \emph{System architecture and data flow.}}
+
+\chapter{Smart Contract Design}
+\section{ChainShopEscrow}
+The escrow contract is the core of the platform. It creates orders, accepts deposits, tracks shipping and delivery actions, opens disputes, resolves disputes, and releases or refunds funds. Access control and reentrancy protection are used to reduce risk.
+
+\section{OrderTracker}
+The order tracker stores immutable lifecycle entries for each order. It records states such as order placed, payment confirmed, shipped, delivered, disputed, and refunded. This creates a reliable audit trail that can be queried later.
+
+\section{ReviewRegistry}
+The review registry ensures that reviews are tied to verified buyers and actual purchases. This helps reduce fake reviews and improves trust in the reputation system.
+
+\screenshot{Insert a screenshot of the Hardhat tests passing for the smart contracts. Caption: \emph{Smart contract validation and test results.}}
+
+\chapter{Backend and Indexer}
+The backend API is responsible for serving operational data to the frontend. It exposes endpoints for recent orders, audit events, escrow status, and verified review checks. When MongoDB is available, these endpoints read indexed blockchain events and present them in a human-readable format.
+
+The indexer is an event-driven worker that listens to smart contract events from the local Hardhat network or another configured RPC endpoint. It normalizes the event payloads and stores them in MongoDB with deduplication and retry logic. This design ensures that the dashboards can show recent activity even if the UI does not read directly from the chain.
+
+\screenshot{Insert a screenshot of the running API terminal and the indexer terminal. Caption: \emph{Backend services and event indexing.}}
+
+\chapter{Frontend and User Interface}
+The frontend was designed to feel closer to a real application than a technical demo. The homepage explains the platform value clearly. The marketplace uses product cards with photos and short descriptions. The product page focuses on the payment action and transaction feedback. The buyer dashboard shows recent orders and escrow context. The seller dashboard shows shipment-focused data. The admin dashboard summarizes platform health and audit information.
+
+The wallet connection flow and transaction modal provide the Web3 interaction layer. When a user starts a payment, the application checks the wallet state, validates the network, and displays a clear transaction result. This reduces confusion and makes the app easier to use.
+
+\screenshot{Insert a screenshot of the buyer dashboard. Caption: \emph{Buyer-oriented order tracking view.}}
+\screenshot{Insert a screenshot of the seller dashboard. Caption: \emph{Seller-oriented fulfillment view.}}
+\screenshot{Insert a screenshot of the admin dashboard. Caption: \emph{Admin oversight and audit signals.}}
+
+\chapter{Implementation Details}
+The project is implemented as a monorepo with separate workspaces for the web app, API, indexer, contracts, and shared packages. Solidity smart contracts were developed with Hardhat and OpenZeppelin. The frontend uses Next.js, TypeScript, Tailwind CSS, and Framer Motion. The API uses Express and shared Zod validation. The indexer relies on ethers.js and MongoDB.
+
+The local development setup uses a Hardhat node, a MongoDB database, an API server, and the web application. Environment variables define RPC URLs, contract addresses, and API endpoints. This separation keeps the platform realistic and easier to extend.
+
+\screenshot{Insert a screenshot of the environment setup or a terminal with the local services running. Caption: \emph{Local development stack and service startup.}}
+
+\chapter{Testing and Validation}
+Validation was performed on several layers. The Solidity contracts were compiled and tested to verify the escrow lifecycle and access controls. The web application was checked for build and runtime errors. Transaction flows were validated through the wallet interaction path. The API routes were checked with fallback logic so the dashboards can still render if MongoDB is unavailable.
+
+The result is a platform that can be demonstrated end-to-end in local development and that clearly shows how on-chain actions are reflected in the user interface.
+
+\screenshot{Insert a screenshot of successful contract test output or deployment output. Caption: \emph{Testing and deployment validation.}}
+
+\chapter{Results and Discussion}
+ChainShop Nexus successfully demonstrates how blockchain can improve trust in e-commerce. The escrow flow protects payments, the order tracker records lifecycle events, and the review registry reduces the chance of fake reputation. The dashboards help users and administrators understand what is happening without exposing unnecessary blockchain complexity.
+
+The main limitation is that the current implementation runs on a local development chain and uses fallback data when MongoDB is not available. A production release would require permanent infrastructure, real authentication hardening, and a more complete logistics integration. Even with these limits, the project is strong as an engineering prototype because it connects blockchain logic with a usable application layer.
+
+\chapter{Conclusion}
+This project delivered a complete blockchain-based commerce prototype that combines escrow, traceability, verified reviews, and role-based dashboards. It addresses real trust problems in digital commerce and shows how Web3 can be integrated into a modern application without sacrificing usability.
+
+From an academic perspective, the work demonstrates system design across smart contracts, backend services, event indexing, and frontend UX. From a practical perspective, it provides a foundation that can be extended into a production-ready trusted marketplace.
+
+\chapter{Future Work}
+Future improvements could include multi-chain deployment, richer admin analytics, automatic notifications, shipping provider integration, real authentication for roles, and production-grade storage and monitoring. Search, filtering, and product management tools could also be expanded.
+
+\chapter{References}
+\begin{itemize}[leftmargin=1.5em]
+  \item OpenZeppelin Contracts documentation.
+  \item Solidity language documentation.
+  \item Hardhat documentation.
+  \item Next.js documentation.
+  \item ethers.js documentation.
+  \item Express documentation.
+  \item MongoDB documentation.
+\end{itemize}
+
+\chapter{Appendices}
+\section{Suggested Screenshot List}
+Use the following screenshots in the final report:
+\begin{itemize}[leftmargin=1.5em]
+  \item Title page or cover page.
+  \item Homepage showing the platform value proposition.
+  \item Marketplace with product photos.
+  \item Product page with the payment button and escrow summary.
+  \item Transaction modal showing success or failure states.
+  \item Buyer dashboard with recent orders.
+  \item Seller dashboard with shipment status.
+  \item Admin dashboard with audit and order summary.
+  \item Hardhat test output or deployment success output.
+  \item API terminal and indexer terminal running.
+  \item Architecture diagram of the full system.
+\end{itemize}
+
+\section{Environment Variables}
+Document the main environment variables used by the project, such as RPC URLs, contract addresses, API base URL, and MongoDB connection string.
+
+\section{Sample Figure Captions}
+\begin{itemize}[leftmargin=1.5em]
+  \item Figure: ChainShop Nexus homepage.
+  \item Figure: Marketplace with product catalog and photos.
+  \item Figure: Escrow-based payment flow.
+  \item Figure: Buyer dashboard and recent orders.
+  \item Figure: Admin dashboard and audit metrics.
+\end{itemize}
+
+\end{document}

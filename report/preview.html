@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChainShop Nexus Report Preview</title>
+  <style>
+    :root {
+      --bg: #f5f3ef;
+      --card: #ffffff;
+      --ink: #161616;
+      --muted: #5f5a53;
+      --accent: #0f172a;
+      --line: #ddd6ca;
+      --soft: #faf7f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: linear-gradient(180deg, #f7f4ef 0%, #ede7dc 100%);
+      color: var(--ink);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
+    .cover {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 48px 36px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.06);
+      min-height: 420px;
+      display: grid;
+      align-content: center;
+      text-align: center;
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: .25em; font-size: 12px; color: var(--muted); }
+    h1 { margin: 14px 0 8px; font-size: clamp(44px, 7vw, 72px); line-height: 1.02; }
+    .subtitle { font-size: 20px; color: var(--muted); max-width: 760px; margin: 0 auto; }
+    .meta { display: grid; gap: 10px; margin-top: 34px; color: var(--accent); font-size: 18px; }
+    .grid { display: grid; gap: 18px; margin-top: 22px; }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.04);
+    }
+    .section h2 { margin: 0 0 10px; font-size: 22px; }
+    .section p { margin: 0; color: var(--muted); line-height: 1.65; }
+    .toc { columns: 2; column-gap: 28px; margin-top: 14px; }
+    .toc div { break-inside: avoid; padding: 8px 0; border-bottom: 1px dashed #e5ddd0; color: #2a2621; }
+    .fig {
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-left: 4px solid #b8894d;
+      background: var(--soft);
+      color: #4b4238;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .preview-note {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: #fff8e9;
+      border: 1px solid #ead8b5;
+      border-radius: 14px;
+      color: #6a4f1d;
+      line-height: 1.6;
+    }
+    @media (max-width: 760px) {
+      .toc { columns: 1; }
+      .cover { padding: 34px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="cover">
+      <div class="eyebrow">EMSI Casablanca · 4CIRG1</div>
+      <h1>ChainShop Nexus</h1>
+      <div class="subtitle">Academic Report on a Blockchain-Based Trustless Commerce Platform</div>
+      <div class="meta">
+        <div>Mohamed Reda Karrach</div>
+        <div>Wassim Nakkach</div>
+        <div>Academic Year: 2025–2026</div>
+      </div>
+    </div>
+
+    <div class="preview-note">
+      This preview is a visual summary of the report structure. The LaTeX source is in <strong>report/ChainShopNexus_Report.tex</strong>.
+    </div>
+
+    <div class="grid">
+      <div class="section">
+        <h2>Table of Contents Preview</h2>
+        <div class="toc">
+          <div>1. Introduction</div>
+          <div>2. Problem Statement</div>
+          <div>3. Objectives</div>
+          <div>4. Project Overview</div>
+          <div>5. Functional Requirements</div>
+          <div>6. Non-Functional Requirements</div>
+          <div>7. System Architecture</div>
+          <div>8. Smart Contract Design</div>
+          <div>9. Backend and Indexer</div>
+          <div>10. Frontend and User Interface</div>
+          <div>11. Implementation Details</div>
+          <div>12. Testing and Validation</div>
+          <div>13. Results and Discussion</div>
+          <div>14. Conclusion</div>
+          <div>15. Future Work</div>
+          <div>16. References</div>
+          <div>17. Appendices</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Preview of Report Positioning</h2>
+        <p>The report is written in formal academic English and is structured to fit a final-year engineering submission. It covers the real system layers used in the project: web application, API, blockchain, indexer, and database. The text explains escrow payments, immutable order tracking, verified reviews, and the buyer/seller/admin dashboards.</p>
+        <div class="fig">Screenshot placement is included after the major sections, especially for: homepage, marketplace, product page, transaction modal, buyer dashboard, seller dashboard, admin dashboard, architecture diagram, contract tests, and backend terminals.</div>
+      </div>
+
+      <div class="section">
+        <h2>Opening Summary</h2>
+        <p><strong>Abstract:</strong> ChainShop Nexus is presented as a blockchain-based commerce platform that improves trust, traceability, and accountability in online purchasing through escrow, order tracking, and verified reviews.</p>
+        <p style="margin-top:12px;"><strong>Core claim:</strong> The system behaves like a real application because the UI, API, indexer, and contracts are wired together, while the dashboards use readable operational data rather than raw chain output.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

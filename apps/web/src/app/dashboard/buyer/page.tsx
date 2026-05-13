@@ -5,8 +5,40 @@ import { ActivityStream } from "@/components/analytics/activity-stream";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import { EmptyState } from "@/components/ui/empty-state";
 import { TxHistory } from "@/components/web3/tx-history";
+import { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/api";
+
+type RecentOrder = {
+  id: string;
+  status: string;
+  total: string;
+  txHash?: string;
+  updatedAt?: string;
+};
 
 export default function BuyerDashboardPage() {
+  const [orders, setOrders] = useState<RecentOrder[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    const load = async () => {
+      try {
+        const response = await fetchJson<{ items: RecentOrder[] }>("/orders/recent");
+        if (!isMounted) return;
+        setOrders(response.items);
+      } catch (err) {
+        if (!isMounted) return;
+        setError(err instanceof Error ? err.message : "Failed to load recent orders.");
+      }
+    };
+
+    load();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <div className="space-y-10">
       <header>
@@ -27,22 +59,28 @@ export default function BuyerDashboardPage() {
         <GlassPanel>
           <p className="text-xs uppercase tracking-[0.2em] text-ink/50">Recent orders</p>
           <div className="mt-6 space-y-4">
-            {[
-              { id: "ORD-1049", status: "Escrow pending", price: "0.38 ETH", eta: "36h" },
-              { id: "ORD-1031", status: "Fulfillment", price: "1.12 ETH", eta: "18h" },
-              { id: "ORD-1017", status: "Delivered", price: "0.84 ETH", eta: "Released" }
-            ].map((order) => (
-              <div key={order.id} className="flex items-center justify-between rounded-2xl border border-ink/10 bg-white/90 p-4">
-                <div>
-                  <p className="text-sm font-semibold text-ink">{order.id}</p>
-                  <p className="text-xs text-ink/60">{order.status}</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm font-semibold text-ink">{order.price}</p>
-                  <p className="text-xs text-ink/50">ETA {order.eta}</p>
-                </div>
+            {error ? (
+              <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+                {error}
               </div>
-            ))}
+            ) : orders.length === 0 ? (
+              <div className="rounded-2xl border border-ink/10 bg-white/90 p-4 text-sm text-ink/60">
+                No orders yet. Place your first order to see updates here.
+              </div>
+            ) : (
+              orders.map((order) => (
+                <div key={order.id} className="flex items-center justify-between rounded-2xl border border-ink/10 bg-white/90 p-4">
+                  <div>
+                    <p className="text-sm font-semibold text-ink">{order.id}</p>
+                    <p className="text-xs text-ink/60">{order.status}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm font-semibold text-ink">{order.total}</p>
+                    <p className="text-xs text-ink/50">Updated {order.updatedAt ?? "just now"}</p>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </GlassPanel>
         <ActivityStream

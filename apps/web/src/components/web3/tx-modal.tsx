@@ -10,6 +10,7 @@ export function TxModal({
   status,
   gasUsed,
   confirmations,
+  errorMessage,
   onClose
 }: {
   isOpen: boolean;
@@ -18,6 +19,7 @@ export function TxModal({
   status: "pending" | "confirmed" | "failed";
   gasUsed?: string;
   confirmations?: number;
+  errorMessage?: string;
   onClose: () => void;
 }) {
   return (
@@ -42,6 +44,11 @@ export function TxModal({
                 <span>Status</span>
                 <span className="capitalize">{status}</span>
               </div>
+              {errorMessage ? (
+                <div className="rounded-2xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                  {errorMessage}
+                </div>
+              ) : null}
               <div className="flex justify-between">
                 <span>Hash</span>
                 <span className="text-xs text-ink/50">{hash ?? "-"}</span>

@@ -3,8 +3,40 @@
 import { GlassPanel } from "@/components/ui/glass-panel";
 import { MetricStrip } from "@/components/analytics/metric-strip";
 import { SignalChart } from "@/components/analytics/signal-chart";
+import { useEffect, useState } from "react";
+import { fetchJson } from "@/lib/api";
+
+type RecentOrder = {
+  id: string;
+  status: string;
+  total: string;
+  txHash?: string;
+  updatedAt?: string;
+};
 
 export default function SellerDashboardPage() {
+  const [orders, setOrders] = useState<RecentOrder[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    const load = async () => {
+      try {
+        const response = await fetchJson<{ items: RecentOrder[] }>("/orders/recent");
+        if (!isMounted) return;
+        setOrders(response.items);
+      } catch (err) {
+        if (!isMounted) return;
+        setError(err instanceof Error ? err.message : "Failed to load shipments.");
+      }
+    };
+
+    load();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <div className="space-y-10">
       <header>
@@ -25,19 +57,25 @@ export default function SellerDashboardPage() {
         <GlassPanel>
           <p className="text-xs uppercase tracking-[0.2em] text-ink/50">Shipment radar</p>
           <div className="mt-6 space-y-4">
-            {[
-              { id: "ORD-1049", status: "Handoff recorded", carrier: "Helix Logistics" },
-              { id: "ORD-1031", status: "Customs cleared", carrier: "Orbital Freight" },
-              { id: "ORD-1024", status: "Delivery scheduled", carrier: "Northshore" }
-            ].map((order) => (
-              <div key={order.id} className="rounded-2xl border border-ink/10 bg-white/90 p-4">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-semibold text-ink">{order.id}</p>
-                  <span className="text-xs text-ink/50">{order.status}</span>
-                </div>
-                <p className="mt-2 text-xs text-ink/60">{order.carrier}</p>
+            {error ? (
+              <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+                {error}
               </div>
-            ))}
+            ) : orders.length === 0 ? (
+              <div className="rounded-2xl border border-ink/10 bg-white/90 p-4 text-sm text-ink/60">
+                No shipments yet. New orders will appear here.
+              </div>
+            ) : (
+              orders.map((order) => (
+                <div key={order.id} className="rounded-2xl border border-ink/10 bg-white/90 p-4">
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm font-semibold text-ink">{order.id}</p>
+                    <span className="text-xs text-ink/50">{order.status}</span>
+                  </div>
+                  <p className="mt-2 text-xs text-ink/60">Total {order.total}</p>
+                </div>
+              ))
+            )}
           </div>
         </GlassPanel>
         <SignalChart

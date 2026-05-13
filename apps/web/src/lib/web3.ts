@@ -48,6 +48,41 @@ export async function getBrowserProvider() {
   return new BrowserProvider(ethereum);
 }
 
+type EthereumProvider = {
+  request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
+};
+
+export async function ensureCorrectNetwork(expectedChainId: number) {
+  if (typeof window === "undefined") return;
+  const ethereum = (window as unknown as { ethereum?: EthereumProvider }).ethereum;
+  if (!ethereum) return;
+
+  const chainIdHex = `0x${expectedChainId.toString(16)}`;
+  try {
+    await ethereum.request({
+      method: "wallet_switchEthereumChain",
+      params: [{ chainId: chainIdHex }]
+    });
+  } catch (error) {
+    const err = error as { code?: number };
+    if (err?.code !== 4902) {
+      throw error;
+    }
+
+    await ethereum.request({
+      method: "wallet_addEthereumChain",
+      params: [
+        {
+          chainId: chainIdHex,
+          chainName: "Hardhat Local",
+          rpcUrls: ["http://127.0.0.1:8545"],
+          nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 }
+        }
+      ]
+    });
+  }
+}
+
 export async function getSigner() {
   const provider = await getBrowserProvider();
   if (!provider) return null;
